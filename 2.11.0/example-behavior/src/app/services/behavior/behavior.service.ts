@@ -1,10 +1,19 @@
 import { Injectable } from '@angular/core';
-import { PluginListenerHandle, registerPlugin } from '@capacitor/core';
-import { WgtBehaviorPlugin, WgtBehaviorResult, WgtBehaviorConfiguration } from '@fip360/widget-behavior-capacitor';
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, PluginListenerHandle, registerPlugin } from '@capacitor/core';
+import {
+  WgtBehaviorConfiguration,
+  WgtBehaviorPlugin,
+  WgtBehaviorResult,
+  WgtFinishStatus,
+} from '@fip360/widget-behavior-capacitor';
 import { LICENSE_APIKEY_ANDROID, LICENSE_APIKEY_IOS, WGT_BEHAVIOR_EVENTS } from 'src/app/constants';
 
 const WgtBehavior = registerPlugin<WgtBehaviorPlugin>('WgtBehavior');
+const INITIALIZE_TIMEOUT_MS = 10000;
+
+export function behaviorErrorMessage(result: Pick<WgtBehaviorResult, 'errorMessage' | 'errorType'>): string {
+  return result.errorMessage || result.errorType?.replace(/_/g, ' ') || 'Unknown error';
+}
 
 @Injectable({
   providedIn: 'root'
@@ -26,8 +35,28 @@ export class BehaviorService {
       enableSupportLogs: true,
     };
 
-    return WgtBehavior.initialize(widgetConfig);
+    return this.withTimeout(WgtBehavior.initialize(widgetConfig), INITIALIZE_TIMEOUT_MS);
   };
+
+  private withTimeout(promise: Promise<WgtBehaviorResult>, ms: number): Promise<WgtBehaviorResult> {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<WgtBehaviorResult>((resolve) => {
+      timer = setTimeout(() => {
+        resolve({
+          finishStatus: WgtFinishStatus.Error,
+          finishStatusDescription: 'STATUS_ERROR',
+          errorType: 'TIMEOUT',
+          errorMessage: `initialize timeout after ${ms / 1000}s`,
+        });
+      }, ms);
+    });
+
+    return Promise.race([promise, timeout]).finally(() => {
+      if (timer) {
+        clearTimeout(timer);
+      }
+    });
+  }
 
   clearSessionData = async (): Promise<WgtBehaviorResult> => {
     return WgtBehavior.clearSessionData();

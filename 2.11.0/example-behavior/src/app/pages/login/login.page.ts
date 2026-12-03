@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { PluginListenerHandle } from '@capacitor/core';
 import { registerField, WgtFinishStatus } from '@fip360/widget-behavior-capacitor';
 import { Fip360Service } from '../../api/api-rest/fip360.service';
-import { BehaviorService } from '../../services/behavior/behavior.service';
+import { BehaviorService, behaviorErrorMessage } from '../../services/behavior/behavior.service';
 
 @Component({
   selector: 'app-login',
@@ -72,7 +72,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
         await this.launchSetAutoLogoutAction();
         await this.launchSetPosition('Login');
       } else if (result.finishStatus === WgtFinishStatus.Error) {
-        this.setError(result.errorMessage || result.errorType || 'Unknown error');
+        this.setError(behaviorErrorMessage(result));
       }
     } catch (error) {
       console.log('Error initialize', error);
@@ -121,7 +121,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
       if (result.finishStatus === WgtFinishStatus.Ok) {
         this.behaviorService.sessionId = sessionId;
       } else if (result.finishStatus === WgtFinishStatus.Error) {
-        this.setError(result.errorMessage || result.errorType || 'Unknown error');
+        this.setError(behaviorErrorMessage(result));
       }
     } catch (error) {
       console.log('Error setSessionId', error);
@@ -142,7 +142,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
       if (result.finishStatus === WgtFinishStatus.Ok) {
         this.behaviorService.userId = user;
       } else if (result.finishStatus === WgtFinishStatus.Error) {
-        this.setError(result.errorMessage || result.errorType || 'Unknown error');
+        this.setError(behaviorErrorMessage(result));
       }
     } catch (error) {
       console.log('Error setUserId', error);
@@ -161,7 +161,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
       console.log('setPosition result', result);
 
       if (result.finishStatus === WgtFinishStatus.Error) {
-        this.setError(result.errorMessage || result.errorType || 'Unknown error');
+        this.setError(behaviorErrorMessage(result));
       }
     } catch (error) {
       console.log('Error setPosition', error);
@@ -191,7 +191,7 @@ export class LoginPage implements OnInit, AfterViewInit, OnDestroy {
       return;
     }
 
-    const ionInputUser = document.getElementById('userInput') as HTMLIonInputElement | null;
+    const ionInputUser = document.getElementById('userInput') as unknown as HTMLIonInputElement | null;
     if (!ionInputUser) {
       console.log('userInput not found');
       return;

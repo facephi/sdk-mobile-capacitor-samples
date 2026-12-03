@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { WgtFinishStatus } from '@fip360/widget-behavior-capacitor';
-import { BehaviorService } from '../../services/behavior/behavior.service';
+import { BehaviorService, behaviorErrorMessage } from '../../services/behavior/behavior.service';
 
 @Component({
   selector: 'app-home',
@@ -38,7 +38,7 @@ export class HomePage {
       console.log('setPosition result', result);
 
       if (result.finishStatus === WgtFinishStatus.Error) {
-        this.setError(result.errorMessage || result.errorType || 'Unknown error');
+        this.setError(behaviorErrorMessage(result));
       }
     } catch (error) {
       console.log('Error setPosition', error);
