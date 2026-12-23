@@ -1,0 +1,13 @@
+{
+	"appId": "io.ionic.starter",
+	"appName": "example",
+	"webDir": "www/browser",
+	"packageClassList": [
+		"AppPlugin",
+		"HapticsPlugin",
+		"KeyboardPlugin",
+		"StatusBarPlugin",
+		"SdkCorePlugin",
+		"SdkVideoCallPlugin"
+	]
+}
