@@ -1,7 +1,6 @@
 import {
   SelphiCamera,
   SelphiCameraShape,
-  SelphiCompressFormat,
   SelphiExtractionDuration,
   SelphiFaceLivenessMode,
   SelphiProgressMode,
@@ -38,12 +37,6 @@ export const cameraShapeOptions: { value: SelphiCameraShape | ''; label: string 
   { value: '', label: 'DEFAULT' },
   { value: SelphiCameraShape.Circular, label: 'Circular' },
   { value: SelphiCameraShape.Square, label: 'Square' },
-];
-
-export const selphiCompressFormatOptions: { value: SelphiCompressFormat | ''; label: string }[] = [
-  { value: '', label: 'DEFAULT' },
-  { value: SelphiCompressFormat.JPEG, label: 'JPEG' },
-  { value: SelphiCompressFormat.PNG, label: 'PNG' },
 ];
 
 export const progressModeOptions: { value: SelphiProgressMode | ''; label: string }[] = [

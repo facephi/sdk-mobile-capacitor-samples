@@ -121,12 +121,6 @@ export class SelphidService
     return config;
   }
 
-  setSelphidFlow = async (): Promise<SelphIDResult> => {
-    console.log('Launching setSelphidFlow...');
-
-    return SdkSelphid.setSelphidFlow();
-  }
-
   private assignBool(
     config: SelphIDConfiguration,
     key: 'showPreviousTip' | 'showDiagnostic' | 'vibrationEnabled' | 'showDocumentSelector',

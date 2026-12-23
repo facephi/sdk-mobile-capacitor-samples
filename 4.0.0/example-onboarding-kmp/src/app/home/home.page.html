@@ -142,29 +142,6 @@
                 <ion-icon class="chevron" name="chevron-forward" aria-hidden="true"></ion-icon>
             </button>
         </section>
-
-        <header class="section-title section-gap">
-            <h2>Flujos</h2>
-            <p>O lanza un flujo ya configurado.</p>
-        </header>
-        <section class="surface flush">
-            <button type="button" class="menu-tile" (click)="launchGetFlowIntegrationData()">
-                <ion-icon name="git-network-outline" aria-hidden="true"></ion-icon>
-                <span>Get Flows</span>
-                <ion-icon class="chevron" name="chevron-forward" aria-hidden="true"></ion-icon>
-            </button>
-            <ng-container *ngIf="selectedFlowId">
-                <div class="menu-divider"></div>
-                <div class="flow-selected">
-                    <p class="flow-kicker">Flujo seleccionado</p>
-                    <p class="flow-id">{{ selectedFlowId }}</p>
-                    <button type="button" class="filled-button" (click)="onLaunchFlow()">
-                        <ion-icon name="flash-outline" aria-hidden="true"></ion-icon>
-                        Launch Flow
-                    </button>
-                </div>
-            </ng-container>
-        </section>
     </div>
 </ion-content>
 
@@ -227,23 +204,10 @@
                     </select>
                 </label>
                 <label class="config-row">
-                    <span>CompressFormat</span>
-                    <select [(ngModel)]="selphiFaceService.settings.compressFormat">
-                        <option *ngFor="let option of selphiCompressFormatOptions" [ngValue]="option.value">{{ option.label }}</option>
-                    </select>
-                </label>
-                <label class="config-row">
                     <span>ProgressMode</span>
                     <select [(ngModel)]="selphiFaceService.settings.progressMode">
                         <option *ngFor="let option of progressModeOptions" [ngValue]="option.value">{{ option.label }}</option>
                     </select>
-                </label>
-                <label class="config-row config-field">
-                    <span>JPG Quality</span>
-                    <input
-                        inputmode="numeric"
-                        [value]="selphiFaceService.settings.jpgQuality"
-                        (input)="onSelphiDigits('jpgQuality', $event)">
                 </label>
 
                 <button type="button" class="config-switch" (click)="toggleSelphiFlag('enableGenerateTemplateRaw')">
@@ -456,36 +420,6 @@
                 </label>
 
                 <button type="button" class="outline-button" (click)="restoreSelphidSettings()">Restaurar valores</button>
-            </div>
-        </div>
-    </ng-template>
-</ion-modal>
-
-<ion-modal
-    cssClass="sheet-modal"
-    [isOpen]="isFlowsSheetOpen"
-    [breakpoints]="[0, 0.5]"
-    [initialBreakpoint]="0.5"
-    [backdropDismiss]="true"
-    [handle]="true"
-    (didDismiss)="onFlowsSheetDismissed()">
-    <ng-template>
-        <div class="sheet">
-            <h2>Flujos disponibles</h2>
-            <div class="sheet-scroll">
-                <p class="sheet-empty" *ngIf="flows.length === 0">No hay resultados</p>
-                <button
-                    type="button"
-                    class="flow-row"
-                    *ngFor="let flow of flows"
-                    [class.selected]="flow.id === selectedFlowId"
-                    (click)="onSelectFlowFromSheet(flow)">
-                    <span class="flow-copy">
-                        <span class="flow-name">{{ flow.name || '(sin nombre)' }}</span>
-                        <span class="flow-meta">{{ flow.id }}{{ flow.operationType ? ' · ' + flow.operationType : '' }}</span>
-                    </span>
-                    <ion-icon *ngIf="flow.id === selectedFlowId" name="checkmark-circle" aria-hidden="true"></ion-icon>
-                </button>
             </div>
         </div>
     </ng-template>

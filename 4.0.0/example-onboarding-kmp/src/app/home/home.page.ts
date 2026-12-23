@@ -14,7 +14,6 @@ import {
   extractorModeOptions,
   livenessModeOptions,
   progressModeOptions,
-  selphiCompressFormatOptions,
   timeoutOptions,
 } from './home.constants.page';
 import { SdkFinishStatus, CoreResult, SdkCorePlugin } from '@facephi/sdk-core-capacitor';
@@ -60,7 +59,6 @@ export class HomePage implements OnInit
   readonly extractionDurationOptions = extractionDurationOptions;
   readonly cameraOptions = cameraOptions;
   readonly cameraShapeOptions = cameraShapeOptions;
-  readonly selphiCompressFormatOptions = selphiCompressFormatOptions;
   readonly progressModeOptions = progressModeOptions;
   readonly documentTypeOptions = documentTypeOptions;
   readonly captureModeOptions = captureModeOptions;
@@ -165,68 +163,6 @@ export class HomePage implements OnInit
     if (trimmed.endsWith('undefined') || trimmed.endsWith('null')) return false;
     if (trimmed.includes('image_no_available')) return false;
     return true;
-  }
-
-  launchGetFlowIntegrationData = async () => 
-  {
-    this.message = "";
-    console.log("Starting launchGetFlowIntegrationData...");
-
-    return await this.coreService.getFlowIntegrationData()
-    .then((result: CoreResult) =>
-    {
-      switch (result.finishStatus)
-      {
-        case SdkFinishStatus.Ok:
-          console.log("getFlowIntegrationData:", result);
-          // result.data puede ser array (iOS), JSON string, o string estilo Java toString() en Android — no usar JSON.parse solo.
-          this.flows = parseFlowsIntegrationData(result.data);
-          if (this.flows.length > 0) {
-            this.isFlowsSheetOpen = true;
-          }
-          break;
-
-        case SdkFinishStatus.Error:
-          this.printError(result.errorType);
-          break;
-      }
-    })
-    .catch((err: any) => console.log("Error launchGetFlowIntegrationData:", err))
-    .finally(() => {
-      console.log("End launchGetFlowIntegrationData...");
-      this.changeDetection.markForCheck();
-    })
-  }
-
-  onLaunchFlow = async () => 
-  {
-    this.message = '';
-      
-    /* se agrega el nuevo método que escucha los eventos 
-    this.listener = SdkCore.addListener('core.flow', (response: any) => {
-      console.log('core.flow was fired');
-      console.log("core.flow:", response);
-    });*/
-
-    await this.coreService.initFlow(this.selectedFlowId!!)
-    .then(async (result: CoreResult) => 
-    {
-      if (result.finishStatus == SdkFinishStatus.Ok)
-      {
-        await this.selphiFaceService.setSelphiFlow()
-          .then((res: SelphiFaceResult) => console.log("setSelphiFlow res", res))
-          .catch((err) => console.log("setSelphiFlow err", err));
-
-        await this.selphidService.setSelphidFlow()
-          .then((res: SelphIDResult) => console.log("setSelphidFlow res", res))
-          .catch((err) => console.log("setSelphidFlow err", err));
-
-        await this.coreService.startFlow()
-          .then((res: CoreResult) => console.log("startFlow res", res))
-          .catch((err) => console.log("startFlow err", err));
-      }
-    }, 
-    (err: any) => console.log(err));
   }
 
   onInitSession = async () => 

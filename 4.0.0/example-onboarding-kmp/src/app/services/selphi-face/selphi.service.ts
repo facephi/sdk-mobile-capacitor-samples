@@ -5,7 +5,6 @@ import {
   SdkSelphiPlugin,
   SelphiCamera,
   SelphiCameraShape,
-  SelphiCompressFormat,
   SelphiExtractionDuration,
   SelphiFaceConfiguration,
   SelphiFaceLivenessMode,
@@ -20,7 +19,6 @@ export interface SelphiSettings {
   extractionDuration: SelphiExtractionDuration | '';
   cameraPreferred: SelphiCamera;
   cameraShape: SelphiCameraShape | '';
-  compressFormat: SelphiCompressFormat | '';
   progressMode: SelphiProgressMode | '';
   jpgQuality: string;
   enableGenerateTemplateRaw: boolean;
@@ -45,7 +43,6 @@ export function createStandardSelphiSettings(): SelphiSettings {
     extractionDuration: '',
     cameraPreferred: SelphiCamera.Front,
     cameraShape: '',
-    compressFormat: '',
     progressMode: '',
     jpgQuality: '95',
     enableGenerateTemplateRaw: true,
@@ -87,7 +84,6 @@ export class SelphiService {
     const settings = this.settings;
     const config: SelphiFaceConfiguration = {
       cameraPreferred: settings.cameraPreferred,
-      enableGenerateTemplateRaw: settings.enableGenerateTemplateRaw,
       showTutorial: settings.showTutorial,
       showPreviousTip: settings.showPreviousTip,
     };
@@ -95,11 +91,7 @@ export class SelphiService {
     if (settings.livenessMode) config.livenessMode = settings.livenessMode;
     if (settings.extractionDuration) config.extractionDuration = settings.extractionDuration;
     if (settings.cameraShape) config.cameraShape = settings.cameraShape;
-    if (settings.compressFormat) config.compressFormat = settings.compressFormat;
     if (settings.progressMode) config.progressMode = settings.progressMode;
-
-    const jpgQuality = this.parseNumber(settings.jpgQuality);
-    if (jpgQuality != null) config.jpgQuality = jpgQuality;
 
     this.assignBool(config, 'iadEnabled', settings.iadEnabled);
     this.assignBool(config, 'showResultAfterCapture', settings.showResultAfterCapture);
@@ -121,12 +113,6 @@ export class SelphiService {
     }
 
     return config;
-  }
-
-  setSelphiFlow = async (): Promise<SelphiFaceResult> => {
-    console.log('Launching setSelphiFlow...');
-
-    return SdkSelphi.setSelphiFlow();
   }
 
   private assignBool(

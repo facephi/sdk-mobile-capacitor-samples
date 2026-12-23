@@ -555,42 +555,6 @@
   font-size: 14px;
 }
 
-.flow-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--divider);
-  background: transparent;
-  color: inherit;
-  font-family: inherit;
-  text-align: left;
-}
-
-.flow-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.flow-name {
-  font-size: 16px;
-}
-
-.flow-meta {
-  margin-top: 2px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.flow-row ion-icon {
-  color: var(--primary);
-  font-size: 22px;
-}
-
 ::ng-deep ion-modal.sheet-modal {
   --width: 100%;
   --max-width: 100%;

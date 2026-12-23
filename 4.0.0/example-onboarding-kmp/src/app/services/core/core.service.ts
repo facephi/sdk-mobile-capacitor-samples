@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { SdkCorePlugin, CoreResult, InitSessionConfiguration, InitOperationConfiguration, SdkOperationType, InitFlowConfiguration, SdkViewOrientation } from '@facephi/sdk-core-capacitor';
+import { SdkCorePlugin, CoreResult, InitSessionConfiguration, InitOperationConfiguration } from '@facephi/sdk-core-capacitor';
 import { CUSTOMER_ID, LICENSE_APIKEY_ANDROID, LICENSE_APIKEY_IOS, LICENSE_STRING_ANDROID, LICENSE_STRING_IOS, LICENSE_URL } from 'src/app/constants';
 
 const SdkCore = registerPlugin<SdkCorePlugin>("SdkCore");
@@ -21,10 +21,7 @@ export class CoreService
   initOperation = async (): Promise<CoreResult> => {
     console.log('Launching launchInitOperation widget...');
 
-    const widgetConfig: InitOperationConfiguration = {
-      type: SdkOperationType.Onboarding,
-      customerId: CUSTOMER_ID,
-    };
+    const widgetConfig: InitOperationConfiguration = {};
     return SdkCore.initOperation(widgetConfig);
   }
 
@@ -45,7 +42,6 @@ export class CoreService
       // license: licenseByString,
       licenseUrl: LICENSE_URL,
       licenseApiKey: licenseApiKey,
-      enableTracking: true,
       // internalOptions: {"key": "true"},
       // orientation: SdkViewOrientation.FollowSystem
     };
@@ -59,28 +55,4 @@ export class CoreService
 
     return SdkCore.getExtraData();
   }
-
-  initFlow = async (selectedFlowId: string): Promise<CoreResult> => 
-  {
-    console.log('Launching initFlow...');
-
-    const widgetConfig: InitFlowConfiguration = {
-      flow: selectedFlowId,
-      customerId: CUSTOMER_ID
-    };
-
-    return SdkCore.initFlow(widgetConfig);
-  };
-
-  startFlow = async (): Promise<CoreResult> => 
-  {
-    console.log('Launching startFlow...');
-    return SdkCore.startFlow();
-  };
-
-  getFlowIntegrationData = async (): Promise<CoreResult> => 
-  {
-    console.log('Launching getFlowIntegrationData...');
-    return SdkCore.getFlowIntegrationData();
-  };
 }
